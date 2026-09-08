@@ -10,14 +10,25 @@ vim.keymap.set("n", "<leader>!", function()
     end
 end, { desc = "Force quit Neovim" })
 
+-- editing
+-- tab char
+vim.keymap.set("i", "<S-Tab>", "<C-v><Tab>")
+-- custom register aliases
+-- paste
+vim.keymap.set("n", "<leader>p", '"0p')
+vim.keymap.set("n", "<leader>P", '"0P')
+-- del
+vim.keymap.set("n", "<leader>d", '"dd')
+vim.keymap.set("n", "<leader>D", '"dD')
+-- change
+vim.keymap.set("n", "<leader>c", '"cc')
+vim.keymap.set("n", "<leader>C", '"cC')
+
 -- clear search
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch\n", { noremap = true, silent = true, desc = "clear search" })
 
 -- escape terminal
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { noremap = true, silent = true, desc = "escape terminal" })
-
--- tab char
-vim.keymap.set("i", "<S-Tab>", "<C-v><Tab>")
 
 -- copy path
 vim.keymap.set("n", "<leader>yp", function()
