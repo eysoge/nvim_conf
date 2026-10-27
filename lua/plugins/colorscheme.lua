@@ -22,8 +22,20 @@ return {
                     }
                 end,
             })
-
-            vim.cmd.colorscheme("catppuccin")
         end,
     },
+    {
+        "ellisonleao/gruvbox.nvim",
+        priority = 1000,
+        config = function()
+            require("gruvbox").setup({
+                overrides = {
+                    NotifyBackground = { bg = "#3c3836" },
+                    SignColumn = { bg = "#282828" },
+                    MarkSignHL = { fg = "#83a598", bg = "#3c3836" }
+                },
+            })
+        end,
+    },
+    opts = {},
 }
