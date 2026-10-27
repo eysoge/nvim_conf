@@ -5,7 +5,8 @@ return {
             render = "compact",
             stages = "fade_in_slide_out",
             top_down = false,
-            timeout = 5000,
+            fps = 120,
+            timeout = 1000,
         })
     end,
 }
