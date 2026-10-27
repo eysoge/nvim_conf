@@ -6,10 +6,10 @@ return {
             -- open_mapping = [[<leader>t]],
             use_libuv_file_watcher = true,
             size = 13,
-            direction = 'float',
+            direction = "float",
             float_opts = {
-                border = 'curved',
-                title_pos = 'left',
+                border = "curved",
+                title_pos = "left",
             },
         })
 
@@ -19,5 +19,17 @@ return {
                 vim.keymap.set("n", "q", "<cmd>q<CR>", { buffer = args.buf, silent = true })
             end,
         })
+
+        local Terminal = require("toggleterm.terminal").Terminal
+        local lazygit = Terminal:new({ cmd = "lazygit", hidden = true })
+        vim.keymap.set("n", "<leader>g", function()
+            local git_root = vim.fs.root(0, ".git")
+
+            if not git_root then
+                vim.notify("Not inside a git repository", vim.log.levels.INFO)
+                return
+            end
+            lazygit:toggle()
+        end, { noremap = true, silent = true })
     end,
 }
