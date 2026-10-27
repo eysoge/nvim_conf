@@ -24,8 +24,8 @@ vim.opt.fillchars = { eob = " " }
 vim.opt.list = true
 vim.opt.listchars:append({
     tab = " ",
-    trail = '·',
-    nbsp = '␣',
+    trail = "·",
+    nbsp = "␣",
 })
 -- indent
 vim.opt.smartindent = true
