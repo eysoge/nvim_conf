@@ -7,12 +7,15 @@ return {
         local CountChars = require("config.count-chars")
 
         require("lualine").setup({
-            options = { theme = "nightfly" },
+            options = {
+                theme = "auto",
+                disabled_filetypes = { "alpha" },
+            },
 
             sections = {
                 lualine_b = {
                     { "filename", path = 1 },
-                    { "diff",     symbols = { added = " ", modified = " ", removed = " " } },
+                    { "diff", symbols = { added = " ", modified = " ", removed = " " } },
                     CountChars.char_count,
                 },
 
