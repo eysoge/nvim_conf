@@ -24,6 +24,13 @@ vim.keymap.set("n", "<leader>D", '"dD')
 vim.keymap.set("n", "<leader>c", '"cc')
 vim.keymap.set("n", "<leader>C", '"cC')
 
+vim.keymap.set("x", "I", function()
+    if vim.fn.mode() == "V" then
+        return "<c-v>0I"
+    end
+    return "I"
+end, { expr = true })
+
 -- clear search
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch\n", { noremap = true, silent = true, desc = "clear search" })
 
