@@ -25,25 +25,35 @@ vim.keymap.set("n", "<leader>c", '"cc')
 vim.keymap.set("n", "<leader>C", '"cC')
 
 vim.keymap.set("x", "I", function()
-    if vim.fn.mode() == "V" then
-        return "<c-v>0I"
-    end
-    return "I"
+    return vim.fn.mode() == "V" and "<c-v>0I" or "I"
 end, { expr = true })
+
+vim.keymap.set("x", "A", function()
+    return vim.fn.mode() == "V" and "<c-v>$A" or "A"
+end, { expr = true })
+
+-- movement
+local function h_line()
+    return vim.fn.line("w0") == 1 and 1 or vim.fn.line("w0") + vim.o.scrolloff
+end
+local function m_line()
+    local line = math.floor((vim.fn.line("w0") + vim.fn.line("w$")) / 2)
+    return line < h_line() and h_line() or line
+end
+local function l_line()
+    return vim.fn.line("w$") == vim.fn.line("$") and vim.fn.line("$") or vim.fn.line("w$") - vim.o.scrolloff
+end
+-- move to 1/4 line
+vim.keymap.set("n", "<leader>H", function()
+    vim.api.nvim_win_set_cursor(0, { h_line() + math.floor((m_line() - h_line()) * 1 / 2), 0 })
+end)
+-- move to 3/4 line
+vim.keymap.set("n", "<leader>L", function()
+    vim.api.nvim_win_set_cursor(0, { m_line() + math.floor((l_line() - m_line()) * 1 / 2), 0 })
+end)
 
 -- clear search
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch\n", { noremap = true, silent = true, desc = "clear search" })
 
 -- escape terminal
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { noremap = true, silent = true, desc = "escape terminal" })
-
--- copy path
-vim.keymap.set("n", "<leader>yp", function()
-    local path = vim.api.nvim_buf_get_name(0)
-    if path == "" then
-        print("No file path to copy")
-        return
-    end
-    vim.fn.setreg("+", path)
-    print("Copied file path: " .. path)
-end, { noremap = true, silent = true, desc = "copy current file path" })
