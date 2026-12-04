@@ -43,14 +43,12 @@ end
 local function l_line()
     return vim.fn.line("w$") == vim.fn.line("$") and vim.fn.line("$") or vim.fn.line("w$") - vim.o.scrolloff
 end
--- move to 1/4 line
 vim.keymap.set("n", "<leader>H", function()
     vim.api.nvim_win_set_cursor(0, { h_line() + math.floor((m_line() - h_line()) * 1 / 2), 0 })
-end)
--- move to 3/4 line
+end, { desc = "move to 1/4 of visual line" })
 vim.keymap.set("n", "<leader>L", function()
     vim.api.nvim_win_set_cursor(0, { m_line() + math.floor((l_line() - m_line()) * 1 / 2), 0 })
-end)
+end, { desc = "move to 3/4 of visual line" })
 
 -- clear search
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch\n", { noremap = true, silent = true, desc = "clear search" })
