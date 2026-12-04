@@ -1,5 +1,6 @@
 return {
     "goolord/alpha-nvim",
+    enabled = true,
     dependencies = { "nvim-tree/nvim-web-devicons" },
 
     config = function()
@@ -21,9 +22,8 @@ return {
         local utils = {}
 
         utils.set = function(dashboard)
-            dashboards.main.section.header.val = dashboard.section.header.val
-            dashboards.main.section.buttons.val = dashboard.section.buttons.val
-            dashboards.main.section.footer.val = dashboard.section.footer.val
+            dashboards.main.section = dashboard.section
+            dashboards.main.config.layout = dashboard.config.layout
         end
 
         utils.is_in_config_dir = function()
@@ -151,7 +151,7 @@ return {
         }
         dashboards.default.section.footer = plugin_infos
         dashboards.config_dir.section.footer = plugin_infos
-        dashboards.config_dir.section.footer = { type = "text", val = {} }
+        dashboards.config_dir.section.footer = plugin_infos
 
         ----------------------------------------------------------------------------------------------------
         --- setup
@@ -169,7 +169,7 @@ return {
         dashboards.default.config.layout = layout(dashboards.default)
         dashboards.config_dir.config.layout = layout(dashboards.config_dir)
         dashboards.blank_buf.config.layout = {
-            { type = "padding", val = 0 },
+            { type = "padding", val = 20 },
             dashboards.blank_buf.section.buttons,
         }
 
@@ -207,6 +207,7 @@ return {
             end,
         })
 
+        --[[
         vim.api.nvim_create_autocmd("BufEnter", {
             callback = function(args)
                 local is_floating_window = vim.api.nvim_win_get_config(0).relative ~= ""
@@ -232,9 +233,11 @@ return {
                     pcall(vim.cmd.Alpha)
                     pcall(vim.cmd("set filetype=blank-alpha"))
                     vim.bo[buf].modified = false
+                    vim.w.alpha_theme = dashboards.blank_buf
                     vim.w.alpha_has_been_called = true
                 end
             end,
         })
+        ]]
     end,
 }
