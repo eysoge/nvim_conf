@@ -30,6 +30,7 @@ return {
                 return
             end
             lazygit:toggle()
+            vim.cmd("startinsert")
         end, { noremap = true, silent = true })
     end,
 }
