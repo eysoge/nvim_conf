@@ -39,7 +39,9 @@ return {
         vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { undercurl = true, sp = "#94e2d5" })
 
         vim.keymap.set("n", "K", function()
-            vim.lsp.buf.hover({ border = "rounded" })
-        end, {})
+            vim.lsp.buf.hover({ border = "rounded", max_height = 25, max_width = 120 })
+        end, { desc = "Hover documentation" })
+
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
     end,
 }
